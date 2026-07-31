@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TRAS-PPT Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-10">
+
+<div class="card shadow-lg border-0 rounded-4">
+
+<div class="card-body p-5">
+
+<h1 class="text-center text-primary mb-3">
+
+📂 Presentation Dashboard
+
+</h1>
+
+<p class="text-center text-muted">
+
+Uploaded Presentations
+
+</p>
+
+<div class="alert alert-primary">
+
+<b>Room Code :</b>
+
+<span id="roomCode"></span>
+
+</div>
+
+<table class="table table-hover table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Student</th>
+
+<th>Presentation</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="presentationTable">
+
+</tbody>
+
+</table>
+
+<div class="d-grid">
+
+<button
+class="btn btn-success btn-lg"
+onclick="presentationMode()">
+
+🎥 Presentation Mode
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const room=new URLSearchParams(window.location.search).get("room") || "------";
+
+document.getElementById("roomCode").innerHTML=room;
+
+const presentations=[
+
+{
+student:"Rahul",
+file:"AI.pdf"
+},
+
+{
+student:"Sneha",
+file:"DBMS.pdf"
+},
+
+{
+student:"Akash",
+file:"ML.pdf"
+},
+
+{
+student:"Priya",
+file:"Blockchain.pdf"
+}
+
+];
+
+let table="";
+
+presentations.forEach(function(p){
+
+table+=`
+
+<tr>
+
+<td>${p.student}</td>
+
+<td>${p.file}</td>
+
+<td>
+
+<a
+href="assets/${p.file}"
+target="_blank"
+class="btn btn-primary btn-sm">
+
+Open
+
+</a>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("presentationTable").innerHTML=table;
+
+function presentationMode(){
+
+window.location.href="presentation.html";
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#0F172A,#1E3A8A,#2563EB);
+    background-size:300% 300%;
+    animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Background */
+
+.bg-circle{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(70px);
+    opacity:.25;
+    z-index:-1;
+    animation:float 10s ease-in-out infinite;
+}
+
+.circle1{
+    width:260px;
+    height:260px;
+    background:#38BDF8;
+    top:-60px;
+    left:-60px;
+}
+
+.circle2{
+    width:320px;
+    height:320px;
+    background:#7C3AED;
+    right:-120px;
+    bottom:80px;
+    animation-delay:2s;
+}
+
+.circle3{
+    width:180px;
+    height:180px;
+    background:#06B6D4;
+    left:45%;
+    bottom:-60px;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-25px) scale(1.08);
+    }
+}
+
+/* Navbar */
+
+.navbar{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.navbar-brand{
+    letter-spacing:1px;
+}
+
+.nav-link{
+    color:white!important;
+    margin-left:18px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#38BDF8!important;
+}
+
+/* Glass Card */
+
+.glass-card{
+
+    background:rgba(255,255,255,.10);
+
+    backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:28px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+
+    transition:.35s;
+
+}
+
+.glass-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+/* Logo */
+
+.logo-circle{
+
+    width:110px;
+
+    height:110px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#2563EB,#06B6D4);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:45px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+}
+
+/* Hero */
+
+.display-3{
+
+    line-height:1.1;
+
+}
+
+.hero-buttons .btn{
+
+    min-width:180px;
+
+}
+
+/* Inputs */
+
+.form-control{
+
+    height:58px;
+
+    border-radius:16px;
+
+    border:none;
+
+    padding-left:18px;
+
+}
+
+.form-control:focus{
+
+    box-shadow:0 0 20px rgba(37,99,235,.4);
+
+}
+
+/* Gradient Button */
+
+.btn-gradient{
+
+    background:linear-gradient(90deg,#2563EB,#06B6D4);
+
+    color:white;
+
+    border:none;
+
+}
+
+.btn-gradient:hover{
+
+    color:white;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(37,99,235,.4);
+
+}
+
+/* All Buttons */
+
+.btn{
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* Information Boxes */
+
+.info-box{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:18px;
+
+    margin-top:18px;
+
+    border-left:6px solid #2563EB;
+
+    transition:.3s;
+
+}
+
+.info-box:hover{
+
+    transform:translateX(6px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+
+}
+
+.info-box h5{
+
+    margin:0;
+
+    font-weight:600;
+
+}
+
+/* QR */
+
+#qrBox{
+
+    animation:fade .5s;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* Footer */
+
+footer{
+
+    color:white;
+
+    text-align:center;
+
+    padding:30px;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+    .display-3{
+
+        font-size:45px;
+
+    }
+
+    .glass-card{
+
+        margin-top:40px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .display-3{
+
+        font-size:36px;
+
+    }
+
+    .logo-circle{
+
+        width:90px;
+
+        height:90px;
+
+        font-size:38px;
+
+    }
+
+    .hero-buttons .btn{
+
+        width:100%;
+
+        margin-bottom:12px;
+
+    }
+
+}
